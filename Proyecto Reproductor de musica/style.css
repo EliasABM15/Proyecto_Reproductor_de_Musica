@@ -1,0 +1,96 @@
+body {
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.player-card {
+    justify-items: center;
+    display: block;
+    background: #e0e0e0;
+    border-radius: 30px;
+    max-inline-size: 200px;
+    box-shadow: 15px 15px 30px #bebebe,
+        -15px -15px 30px #ffffff;
+    padding: 30px;
+}
+
+.player-card img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 85%;
+    border-radius: 20px;
+}
+
+.flecha_lista {
+    margin-left: 10px;
+    background: #e0e0e0;
+    border: none;
+    border-radius: 40%;
+    height: 60px;
+    width: 60px;
+    box-shadow: 5px 5px 10px #bebebe,
+        -5px -5px 10px #ffffff;
+}
+
+.flecha_lista:active {
+    box-shadow: inset 5px 5px 10px #bebebe,
+        inset -5px -5px 10px #ffffff;
+    transition: transform 0.5s ease-in-out;
+}
+
+.btn-play,
+.btn-prev,
+.btn-next {
+    background: #e0e0e0;
+    border: none;
+    border-radius: 50%;
+    height: 60px;
+    width: 60px;
+    box-shadow: 5px 5px 10px #bebebe,
+        -5px -5px 10px #ffffff;
+}
+
+.btn-play:active,
+.btn-prev:active,
+.btn-next:active {
+    box-shadow: inset 5px 5px 10px #bebebe,
+        inset -5px -5px 10px #ffffff;
+}
+
+.bloque2 {
+    background: #e0e0e0;
+    box-shadow: inset 28px 28px 55px #acacac,
+    inset -28px -28px 55px #ffffff;
+    justify-items: center;
+    justify-content: center;
+    display: block;
+    border-radius: 30px;
+    height: 270px;
+    width: 190px;
+    max-inline-size: 200px;
+    padding: 20px;
+    margin: 20px;
+}
+
+.cancion-item {
+    background: #e0e0e0;
+    border-radius: 12px;
+    padding: 10px 15px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 10px;
+    box-shadow: 4px 4px 8px #bebebe, 
+                -4px -4px 8px #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cancion-item:hover {
+    box-shadow: inset 2px 2px 5px #bebebe, 
+                inset -2px -2px 5px #ffffff;
+}
