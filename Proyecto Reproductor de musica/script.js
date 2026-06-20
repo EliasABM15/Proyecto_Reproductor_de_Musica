@@ -1,12 +1,17 @@
-//bloque1
+//Conexión HTML y declaraciones
 let flecha = document.querySelector(".flecha_lista");
 let signo = false;
 let lista = document.querySelector(".bloque2");
 let IMG = document.querySelector(".portada");
 let info = document.querySelector(".song-info");
 let barraProgreso = document.querySelector(".progress-bar");
+const play = document.querySelector(".btn-play");
+const sgnt = document.querySelector(".btn-next");
+const ntrr = document.querySelector(".btn-prev");
+let actual = null;
+const reproductor = new Audio();
 
-//musicas
+//Musicas
 const canciones = [
     {
         ruta: "Musicas/ASAD.mp3",
@@ -40,14 +45,7 @@ const canciones = [
     }
 ];
 
-let actual = null;
-const reproductor = new Audio();
-
-//botones
-const play = document.querySelector(".btn-play");
-const sgnt = document.querySelector(".btn-next");
-const ntrr = document.querySelector(".btn-prev");
-
+//Botones
 play.onclick = function () {
     if (actual === null) {
         cargarCancion(0);
@@ -90,20 +88,9 @@ ntrr.onclick = function () {
     play.textContent = "⏸";
 }
 
-//reproducir las canciones
-function cargarCancion(indice) {
-    actual = indice;
-    reproductor.src = canciones[actual].ruta;
-    IMG.innerHTML = `<img src="${canciones[actual].portada}" alt="Portada del disco" class="album-art">`;
-    info.innerHTML = `<span class="song-title">${canciones[actual].titulo}</span> <p class="artist-name">${canciones[actual].artista}</p>`;
-}
-
-//bloque2
 flecha.onclick = function () {
-    flecha.innerHTML = "<h1><</h1>";
     lista.classList.remove("none")
     if (signo === true) {
-        flecha.innerHTML = "<h1>></h1>";
         lista.classList.add("none")
         signo = false;
         return signo;
@@ -111,7 +98,15 @@ flecha.onclick = function () {
     signo = true;
 }
 
-//canciones especificas
+//Reproducir las canciones
+function cargarCancion(indice) {
+    actual = indice;
+    reproductor.src = canciones[actual].ruta;
+    IMG.innerHTML = `<img src="${canciones[actual].portada}" alt="Portada del disco" class="album-art">`;
+    info.innerHTML = `<span class="song-title">${canciones[actual].titulo}</span> <p class="artist-name">${canciones[actual].artista}</p>`;
+}
+
+//Canciones especificas
 const M1 = document.querySelector(".cancion1")
 M1.onclick = function () {
     cargarCancion(0);
@@ -147,7 +142,7 @@ M5.onclick = function () {
     play.textContent = "⏸";
 }
 
-//barra de progreso
+//Barra de progreso
 reproductor.ontimeupdate = function () {
     if (reproductor.duration) {
         let porcentaje = (reproductor.currentTime / reproductor.duration) * 100;
@@ -162,7 +157,7 @@ barraProgreso.oninput = function () {
     }
 }
 
-//reproduccion automatica
+//Reproduccion automatica
 reproductor.onended = function () {
     actual = actual + 1;
     if (actual >= canciones.length) {

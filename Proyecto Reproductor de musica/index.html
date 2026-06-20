@@ -4,31 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reproductor de musica con playlist personalizable">
+    <meta name="author" content="Barazrate">
     <title>Reproductor de Musica</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <!--Bloque 1-->
     <div class="player-card">
+        <!--Imagen-->
         <div class="portada">
             <img src="Minis/default.png" alt="Portada del disco" class="album-art">
         </div>
+        <!--Información-->
         <div class="song-info">
             <h1 class="song-title">Selecciona una canción</h1>
             <p class="artist-name">Para empezar a reproducir</p>
         </div>
-
+        <!--Barra de progreso-->
         <div class="progress-container">
             <input type="range" class="progress-bar" min="0" max="100" value="0">
         </div>
-
+        <!--Botones-->
         <div class="controls">
             <button class="btn-prev">⏮</button>
             <button class="btn-play">▶</button>
             <button class="btn-next">⏭</button>
         </div>
     </div>
+    <!--Bloque 2-->
     <div class="bloque2 none">
+        <!--Canciones-->
         <div class="cancion1">
             <img src="Minis/imgASAD.jfif" alt="">
             <span class="titulo">I SEE A DREEMURR</span>
@@ -50,8 +57,9 @@
             <span class="titulo">FNAF 1</span>
         </div>
     </div>
+    <!--boton de desplege-->
     <button class="flecha_lista">
-        <h1>></h1>
+        <h1>☰</h1>
     </button>
     <script src="script.js"></script>
 </body>
